@@ -1,0 +1,4 @@
+# Archives of older kits and the platform-synced skills aren't part of issue-kit.
+*.zip
+synced/
+__pycache__/
