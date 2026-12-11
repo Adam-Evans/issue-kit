@@ -65,4 +65,4 @@ Output a tight 5-part summary:
 
 ## Learn
 If this run hit friction (a miss found later, a user correction, wasted effort), log one
-line per `~/.claude/skills/learn/SKILL.md` before finishing.
+line as the `learn` skill describes before finishing.

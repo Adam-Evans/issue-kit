@@ -26,7 +26,7 @@ Do **not** bulk-read repository files. Run the bundled scanner to inspect only
 `refs/deslop/last..HEAD` (or pass `--since <ref>` if the user specifies a base):
 
 ```bash
-python3 ~/.claude/skills/deslop/scripts/delta_scan.py
+python3 "${CLAUDE_SKILL_DIR}/scripts/delta_scan.py"
 ```
 
 The script reports:
@@ -76,9 +76,9 @@ After applying approved cleanups:
    committing, or immediately if requested):
 
 ```bash
-python3 ~/.claude/skills/deslop/scripts/delta_scan.py --mark
+python3 "${CLAUDE_SKILL_DIR}/scripts/delta_scan.py" --mark
 ```
 
 ## Learn
 If this run hit friction (a miss found later, a user correction, wasted effort), log one
-line per `~/.claude/skills/learn/SKILL.md` before finishing.
+line as the `learn` skill describes before finishing.

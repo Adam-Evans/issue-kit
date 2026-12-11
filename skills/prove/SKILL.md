@@ -35,7 +35,7 @@ script.
 5. **Reproducible:** commands, commit SHA, seed/scenario, and environment.
 6. **Faithful:** failed or unproven stays in the receipt as ❌ / ⚠️. Never round up.
 
-Read the project profile first (`~/.claude/skills/shared/PROFILE.md`) for where
+Read the project profile first (the `profile` skill) for where
 issues live and which templates apply.
 
 ## Harness Discovery (both modes)
@@ -101,4 +101,4 @@ will be reused.
 
 ## Learn
 If this run hit friction (a miss found later, a user correction, wasted effort), log one
-line per `~/.claude/skills/learn/SKILL.md` before finishing.
+line as the `learn` skill describes before finishing.

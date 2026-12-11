@@ -122,7 +122,7 @@ For each option:
 ```
 
 **Issues & templates:** before creating or editing an issue, read the project
-profile (`~/.claude/skills/shared/PROFILE.md`): the issues may live in another repo
+profile (the `profile` skill): the issues may live in another repo
 (`gh … -R <issues-repo>`), on a board with required fields, with a template to fill.
 
 **Next step:** Present the draft (or ask the first grilling round), confirm any
@@ -131,4 +131,4 @@ supporting docs to generate, and flag stakeholders to consult before marking
 
 ## Learn
 If this run hit friction (a miss found later, a user correction, wasted effort), log one
-line per `~/.claude/skills/learn/SKILL.md` before finishing.
+line as the `learn` skill describes before finishing.

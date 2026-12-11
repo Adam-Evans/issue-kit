@@ -18,7 +18,7 @@ huge. Stop early once a blocker or duplicate is found.
 ## Procedure
 1. **Load:** the issue, its comments, linked issues/PRs, and any earlier
    `## Vet` (re-check only what changed since). Project profile:
-   `~/.claude/skills/shared/PROFILE.md` (the issues repo may differ from the code repo).
+   the `profile` skill (the issues repo may differ from the code repo).
 2. **Right repo, before any digging.** Issues often live in one repo and the
    work in another, and the issue may not say which. Work it out cheaply, in order:
    the profile's `code-repos` map → where linked or sibling PRs landed → labels,
@@ -94,4 +94,4 @@ labels or fields.
 
 ## Learn
 If this run hit friction (a miss found later, a user correction, wasted effort), log one
-line per `~/.claude/skills/learn/SKILL.md` before finishing.
+line as the `learn` skill describes before finishing.

@@ -60,7 +60,7 @@ Any load-bearing claim in the spec ("this is the limit", "users never do X")
 carries its receipt: repo fact, measurement, PoC result, or a labelled estimate.
 
 **Issues & templates:** before creating or editing an issue, read the project
-profile (`~/.claude/skills/shared/PROFILE.md`): the issues may live in another repo
+profile (the `profile` skill): the issues may live in another repo
 (`gh … -R <issues-repo>`), on a board with required fields, with a template to fill.
 
 **Next step:** Ask the user to confirm the spec and proceed to `/decide` (or
@@ -68,4 +68,4 @@ straight to `/build` if the change is trivial).
 
 ## Learn
 If this run hit friction (a miss found later, a user correction, wasted effort), log one
-line per `~/.claude/skills/learn/SKILL.md` before finishing.
+line as the `learn` skill describes before finishing.

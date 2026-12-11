@@ -46,8 +46,8 @@ A clean build or compile is **not** proof. Before reporting done:
 - **Next step:** One concrete action (usually: open PR, then `/review`).
 
 Opening the PR: fill the PR template and link the issue in the profile's issues
-repo (`~/.claude/skills/shared/PROFILE.md`); put the Proof Receipt in the body.
+repo (the `profile` skill); put the Proof Receipt in the body.
 
 ## Learn
 If this run hit friction (a miss found later, a user correction, wasted effort), log one
-line per `~/.claude/skills/learn/SKILL.md` before finishing.
+line as the `learn` skill describes before finishing.

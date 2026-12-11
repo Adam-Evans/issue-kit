@@ -1,3 +1,14 @@
+---
+name: profile
+description: >-
+  Use before creating or editing issues, PRs, project boards or team-channel
+  messages, or when asked where a project's issues, board, templates or review
+  comms live. Finds and maintains the per-project profile (issues repo, code
+  repos, board fields, templates, review comms and watch settings) and runs a
+  cheap gh/access preflight. The other issue-kit skills read it first.
+user-invocable: true
+---
+
 # Project Profiles — Where a Project's Work Lives
 
 One short file per project that every workflow skill reads before touching
@@ -56,7 +67,7 @@ issue: <repo>:.github/ISSUE_TEMPLATE/<name>.md   # per kind: feature/bug/task
 pr: .github/pull_request_template.md
 
 ## Review comms
-(recipe, see ~/.claude/skills/review/comms.md)
+(recipe, see the `review` skill's comms.md)
 
 ## Review watch                    # private profile only
 ready: non-draft PRs with review requested from me | label <x> | board Status "<y>"

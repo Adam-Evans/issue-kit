@@ -23,7 +23,7 @@ verdict line points at proof.
 - `/review --all [--author a,b] [--channel]` — one sweep of every ready PR.
 - `/review --watch [interval]` — the sweep on a schedule. See Batch & Watch.
 
-Load the project profile first (`~/.claude/skills/shared/PROFILE.md`): it says where
+Load the project profile first (the `profile` skill): it says where
 issues live, the templates, the comms recipe and the watch settings.
 
 ## Procedure (one PR)
@@ -106,4 +106,4 @@ queue has been empty for the profile's `idle-stop`, if set.
 
 ## Learn
 If this run hit friction (a miss found later, a user correction, wasted effort), log one
-line per `~/.claude/skills/learn/SKILL.md` before finishing.
+line as the `learn` skill describes before finishing.

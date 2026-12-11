@@ -5,16 +5,18 @@ Agent workflow skills, proof of work first. Flow:
 `/vet` → `/spec` (+ `/prove plan`) → `/adr` if a big call → `/decide` → `/build` (+ `/prove run`) → `/review` → merge.
 `/deslop` and `/learn` run periodically.
 
-Per-project facts (issues repo, board, templates, review comms) live in project profiles, not here:
-see `~/.claude/skills/shared/PROFILE.md`. Skill changes come through `/learn` and its admission bar.
+Per-project facts (issues repo, code repos, board, templates, review comms) live in project profiles,
+handled by the `profile` skill. Skill changes come through `/learn` and its admission bar.
 
-## Install
-Clone into your Claude skills folder (or symlink it there):
+## Install (Claude Code plugin)
 
-```bash
-git clone https://github.com/Adam-Evans/issue-kit ~/.claude/skills
+```
+/plugin install issue-kit --marketplace Adam-Evans/issue-kit
 ```
 
-Private, per-person files live outside the repo and are never committed:
+Skills are namespaced, e.g. `/issue-kit:vet`. Other agents (Codex, Gemini) can use `skills/` directly:
+symlink each folder into that agent's skills directory.
+
+Private, per-person files live outside the plugin and are never committed:
 - `~/.claude/profiles/<owner-repo>.md`: your project profiles (review whitelist, comms recipe).
 - `~/.claude/learning/inbox.md`: lessons waiting for `/learn`.

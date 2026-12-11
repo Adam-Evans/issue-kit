@@ -7,7 +7,7 @@ exactly those steps in that project. Anything outside it still needs asking.
 
 ## Lookup
 The recipe is the `## Review comms` section of the project profile. Find it with
-the lookup in `~/.claude/skills/shared/PROFILE.md`. No section → First Run below.
+the lookup in the `profile` skill. No section → First Run below.
 
 ## First Run
 **Attended (a user is answering):** one short guided round, using

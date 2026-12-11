@@ -1,0 +1,12 @@
+{
+  "name": "issue-kit",
+  "description": "Proof-of-work agent workflow skills.",
+  "owner": { "name": "Adam Evans", "url": "https://github.com/Adam-Evans" },
+  "plugins": [
+    {
+      "name": "issue-kit",
+      "source": "./",
+      "description": "vet → spec → adr → decide → build → prove → review, plus deslop and learn. Proof of work first."
+    }
+  ]
+}
