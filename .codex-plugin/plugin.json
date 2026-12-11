@@ -1,0 +1,24 @@
+{
+  "name": "issue-kit",
+  "version": "0.2.0",
+  "description": "Agent workflow skills, proof of work first: vet an issue, spec it, decide big calls, build, prove it, review before merge, and learn from misses.",
+  "author": { "name": "Adam Evans", "url": "https://github.com/Adam-Evans" },
+  "homepage": "https://github.com/Adam-Evans/issue-kit",
+  "license": "MIT",
+  "keywords": ["workflow", "issues", "spec", "adr", "code-review", "proof", "verification", "continuous-improvement"],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "issue-kit",
+    "shortDescription": "Vet, spec, build, prove and review work, with receipts",
+    "longDescription": "Workflow skills that put proof of work first: vet an issue against the code, spec it, decide big calls, build, prove it with the strongest harness available, review before merge, and learn from misses.",
+    "developerName": "Adam Evans",
+    "category": "Developer Tools",
+    "capabilities": ["Interactive", "Read", "Write"],
+    "websiteURL": "https://github.com/Adam-Evans/issue-kit",
+    "defaultPrompt": [
+      "Vet issue #123: is it ready to pick up?",
+      "Write a proof plan for this issue.",
+      "Review this PR before merge."
+    ]
+  }
+}
