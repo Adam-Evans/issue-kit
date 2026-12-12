@@ -36,8 +36,8 @@ A clean build or compile is **not** proof. Before reporting done:
    (none → draft one first and say so). Real behaviour, not just green tests.
 2. **Prove no regressions:** Run the relevant existing suites, plus a check for
    each splash-zone area in the plan.
-3. **Self-audit the diff:** Run `git diff --stat` and inspect your diff for
-   stray narrating comments, debug prints, dead code, or unintended edits.
+3. **Self-audit:** Check `git status --short` and inspect your changes,
+   including staged and new files, for unintended edits, dead code and debug output.
 
 ## Report Format
 - **Done:** 1–2 lines summarizing the change + clickable file links.
