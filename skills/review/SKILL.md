@@ -61,9 +61,9 @@ Require a Proof Receipt for the current HEAD SHA. Missing, stale, or with gaps �
 run `/prove run`. Spot-check one claim yourself rather than trusting the receipt.
 
 ### 6. Verdict & Trail
-Post on the PR (comment, or the PR body `## Review` section, replaced on re-run),
-and the headline (verdict, must-fix, PR link) as a one-line comment on the linked
-issue, so it's visible to people who only follow issues:
+Record the verdict on the PR. On the linked issue, combine the verdict,
+must-fixes and PR link with the proof summary when possible. Avoid duplicate
+notifications when the recipe already covers these steps.
 
 ```markdown
 ## Review — <short SHA>: ✅ Ready | 🟡 Ready with risks | 🔴 Not ready

@@ -12,9 +12,7 @@ user-invocable: true
 
 # Prove — Plan the Proof, Then Leave Receipts
 
-Proof of work comes first: we know what "done" means before building, and we can
-show it after. Pick the method that fits the change; these are the rules, not a
-script.
+Decide what would count as success before the work. Record what happened after.
 
 ## Mode
 - `/prove plan [issue]` — no diff yet. Default when called from `/spec` or with an issue.
@@ -24,9 +22,9 @@ script.
 ## Rules of Evidence
 1. **Every claim is falsifiable.** State the result that would have failed it.
    "Works" is not a claim; "a run with 200 enemies holds ≥60 fps for 60 s" is.
-2. **Strongest practical evidence wins:** real end-to-end run > simulation /
-   replay > driven harness (Playwright, headless capture, scripted input) >
-   targeted tests > static reasoning. Say why a weaker rung was enough.
+2. **Test the claim.** For shipped behaviour, follow the real entry point
+   and measure the promised outcome. Prefer an end-to-end run, then a replay
+   or harness, then focused tests. Explain any limits on what the evidence proves.
 3. **Load-bearing reasons need receipts too:** "X is our limit", "Y is the best
    method", "Z is secure" each cite a measurement, a source, a test, or carry a
    labelled `[Estimate — confidence, assumes …]` plus what would settle it.
@@ -87,14 +85,11 @@ will be reused.
 **Repro:** commands, seed/scenario, environment
 ```
 
-5. Publish it in both places, so non-engineers (Product, QA) find it on the
-   issue without digging through the PR:
-   - **PR:** the full receipt as the body's `## Proof receipt` section, replaced on re-run.
-   - **Issue** (profile's issues repo): a `## Proof receipt` section under the
-     `## Proof plan` (headline per claim, splash-zone result, PR link), replaced
-     on re-run, plus a one-line comment so watchers get notified.
-   - Images via the repo's media publisher if one exists. No PR → issue only; no tracker → return it.
-   A receipt is only valid for the SHA it names — re-run after new commits.
+5. Keep one full receipt in the PR's testing section, or on the issue if
+   there's no PR. Update it in place. Use the repo's media publisher for images.
+   When both exist, link from the issue with a short result unless the project
+   needs a fuller summary. Without a tracker, return the receipt directly.
+   A receipt covers only its named SHA. Re-run after new commits.
 
 **Next step:** In `plan` mode, confirm the plan and continue `/decide` or
 `/build`. In `run` mode, fix any ❌ or hand the receipt to `/review`.

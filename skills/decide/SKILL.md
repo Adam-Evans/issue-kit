@@ -21,8 +21,8 @@ End with one concrete next step.
 ### 1. Walk the Anti-Bloat Ladder
 Evaluate the spec from top to bottom and stop at the **first** rung that fully
 satisfies it (never compromising safety, error handling, or trust boundaries).
-Show the work: for each rung above the winner, one line of evidence for why it
-fails (the helper that doesn't fit and why, the API that lacks the feature):
+Explain a rejected option only when the trade-off matters.
+
 1. **YAGNI** — cut anything speculative not required by the spec.
 2. **Reuse** — existing helper, module, or pattern in this repo.
 3. **Stdlib** — language standard library.
@@ -31,37 +31,18 @@ fails (the helper that doesn't fit and why, the API that lacks the feature):
 6. **One-liner** — simple inline expression.
 7. **Minimum viable change** — smallest clean custom implementation.
 
-### 2. Generalisation & Module Check
-Ask: *Should any part of this be a reusable module or primitive?*
-- **Extract / generalise ONLY if** there are ≥2 concrete callers now, OR it
-  isolates a clean domain boundary with a small, stable API.
-- **Keep local** if it has a single caller and speculative future reuse.
+### 2. Fit the repo
+Read nearby code and tests. Match existing conventions.
+- Extract for two real callers or a clear domain boundary with a stable API.
+- Generate code only where repetition makes drift likely. Name the source,
+  generator, generated-file marker and exact regeneration command if used.
 
-### 3. Codegen & Automation Check
-Ask: *Is there repetitive, high-drift boilerplate (schemas, lookup tables,
-registries, bindings, test fixtures) where a small generator script saves
-tokens, time, and drift?*
-- If yes: define the source of truth, generator script, generated file marker
-  (e.g. `*.g.*` or generated header), and exact regen command.
-- If no: state "No codegen justified" in one line.
+### 3. Record the decision
+Give the approach, why it fits and the files to change. Include meaningful
+trade-offs and update the proof plan if the approach changes what needs testing.
+For a routine change, a sentence can cover all three.
 
-### 4. Repo Style & Maintainability Alignment
-Read 2–3 neighboring files in the target area. Match naming, folder layout,
-error-handling style, and test structure. Note any small, local improvement
-worth adopting without causing unrelated diff churn.
-
-### 5. Emit the Decision Record
-Output a tight 5-part summary:
-1. **Approach** — winning ladder rung + 1-line rationale + why-not evidence for
-   higher rungs.
-2. **Generalisation** — extract vs. keep local + boundary.
-3. **Codegen** — none, or exact generator contract.
-4. **File Plan** — exact files to create/edit/delete (1 line each).
-5. **Skipped** — complexity or abstractions intentionally rejected.
-6. **Proof hooks** — any change to the issue's `## Proof plan` this shape
-   implies (new splash-zone area, different harness). Update the issue if so.
-
-**Next step:** Ask the user to approve the decision record and run `/build`.
+Ask for approval before `/build` if the decision is still open.
 
 ## Learn
 If this run hit friction (a miss found later, a user correction, wasted effort), log one
