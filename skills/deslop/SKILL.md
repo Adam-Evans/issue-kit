@@ -22,19 +22,11 @@ working-tree or commit-history pollution).
 ## Procedure
 
 ### 1. Run the Cheap Deterministic Pre-Scan First
-Do **not** bulk-read repository files. Run the bundled scanner to inspect only
-`refs/deslop/last..HEAD` (or pass `--since <ref>` if the user specifies a base):
-
-```bash
-python3 "${CLAUDE_SKILL_DIR}/scripts/delta_scan.py"
-```
-
-The script reports:
-- Commit range & diff stats
-- Files with high added-comment ratios or narrating/banner comment patterns
-- Duplicated or near-identical multi-line blocks across changed code
-- Newly added leftovers (`TODO`/`FIXME`/`HACK`, debug logs, commented-out code)
-- Oversized functions or files touched in the delta
+From the repo, run `python3 <skill-dir>/scripts/delta_scan.py`. Resolve
+`<skill-dir>` to the absolute directory containing this SKILL.md.
+The scanner compares the working tree with `refs/deslop/last` (override with
+`--since <ref>`) and includes untracked source files up to 512 KB.
+It flags suspicious comments, duplicate blocks, debug leftovers and large files.
 
 If the repo has a fast local linter or analyzer, run it **only** on the changed
 files reported by the scanner.
@@ -72,12 +64,8 @@ safe Strip items now, confirm Extract items"*). End with one concrete next step.
 ### 4. Apply, Prove & Advance the Marker
 After applying approved cleanups:
 1. Run the relevant tests/linter to prove behavior is unchanged.
-2. Advance the marker to `HEAD` (only once the user's tree is clean or after
-   committing, or immediately if requested):
-
-```bash
-python3 "${CLAUDE_SKILL_DIR}/scripts/delta_scan.py" --mark
-```
+2. Run the same scanner with `--mark` to record HEAD once the tree is clean,
+   or immediately if requested.
 
 ## Learn
 If this run hit friction (a miss found later, a user correction, wasted effort), log one

@@ -93,7 +93,7 @@ def parse_added_lines(diff_text: str) -> dict[str, list[tuple[int, str]]]:
     line_no = 0
     for raw in diff_text.splitlines():
         if raw.startswith("+++ b/"):
-            current_file = raw[6:]
+            current_file = raw[6:].removesuffix("\t")
             continue
         if raw.startswith("@@ "):
             m = re.search(r"\+(\d+)", raw)
@@ -165,21 +165,6 @@ def find_duplicate_blocks(
     return dups[:15]
 
 
-def git_ignored_paths(paths: list[str]) -> set[str]:
-    if not paths:
-        return set()
-    res = subprocess.run(
-        ["git", "check-ignore", "--stdin"],
-        input="\n".join(paths) + "\n",
-        stdout=subprocess.PIPE,
-        stderr=subprocess.PIPE,
-        text=True,
-    )
-    if res.returncode not in (0, 1):
-        return set()
-    return {line.strip() for line in res.stdout.splitlines() if line.strip()}
-
-
 def is_default_ignored(rel: str) -> bool:
     p = Path(rel)
     if any(part.lower() in DEFAULT_IGNORE_DIRS for part in p.parts[:-1]):
@@ -195,33 +180,34 @@ def scan(since: str | None, json_out: bool, include_vendor: bool = False) -> int
     base_short = run_git(["rev-parse", "--short", base_sha]).strip()
 
     commit_count = int(run_git(["rev-list", "--count", f"{base_sha}..HEAD"]).strip())
-    changed_files = [
-        f for f in run_git(["diff", "--name-only", "--diff-filter=AM", f"{base_sha}..HEAD"]).splitlines()
-        if f.strip()
-    ]
-
-    dirty_files = [
-        f for f in run_git(["diff", "--name-only", "--diff-filter=AM"]).splitlines()
-        if f.strip()
-    ]
-    all_files = sorted(set(changed_files) | set(dirty_files))
-    ignored = git_ignored_paths(all_files)
+    # Diff the working tree against the base so staged and unstaged edits agree.
+    tracked = run_git(["diff", "--name-only", "-z", "--diff-filter=AMR", base_sha, "--"])
+    others = run_git(["ls-files", "--others", "--exclude-standard", "--full-name", "-z", ":/"])
+    untracked = set(others.split("\0")) - {""}
+    all_files = (set(tracked.split("\0")) - {""}) | untracked
     raw_code_files = [f for f in all_files if Path(f).suffix.lower() in CODE_EXTS]
-    if include_vendor:
-        code_files = [f for f in raw_code_files if f not in ignored]
-    else:
-        code_files = [f for f in raw_code_files if f not in ignored and not is_default_ignored(f)]
+    code_files = []
+    for rel in sorted(raw_code_files):
+        full = repo_root / rel
+        if full.is_symlink() or (not include_vendor and is_default_ignored(rel)):
+            continue
+        if rel in untracked and (not full.is_file() or full.stat().st_size > 512_000):
+            print(f"Skipping large or non-regular file: {rel}", file=sys.stderr)
+            continue
+        code_files.append(rel)
     skipped_ignored = len(raw_code_files) - len(code_files)
 
-    diff_text = run_git(["diff", "-U0", base_sha])
-    added_by_file = parse_added_lines(diff_text)
-
+    added_by_file = parse_added_lines(run_git(["diff", "-U0", base_sha, "--"]))
     comment_flags = []
     leftover_flags = []
     size_flags = []
 
     for rel in code_files:
-        added_lines = added_by_file.get(rel, [])
+        full = repo_root / rel
+        if rel in untracked:
+            added_lines = list(enumerate(full.read_text(errors="replace").splitlines(), 1))
+        else:
+            added_lines = added_by_file.get(rel, [])
         non_empty = [(ln, txt) for ln, txt in added_lines if txt.strip()]
         if non_empty:
             comments = [(ln, txt) for ln, txt in non_empty if COMMENT_LINE_RE.match(txt)]
@@ -250,7 +236,6 @@ def scan(since: str | None, json_out: bool, include_vendor: bool = False) -> int
                         "text": txt.strip()[:90],
                     })
 
-        full = repo_root / rel
         if full.is_file():
             try:
                 line_count = sum(1 for _ in full.open("r", encoding="utf-8", errors="ignore"))
@@ -278,7 +263,7 @@ def scan(since: str | None, json_out: bool, include_vendor: bool = False) -> int
         print(json.dumps(report, indent=2))
         return 0
 
-    skipped_note = f" ({skipped_ignored} vendor/ignored skipped)" if skipped_ignored else ""
+    skipped_note = f" ({skipped_ignored} source files skipped)" if skipped_ignored else ""
     print(f"Deslop delta: {report['range']} ({base_label}) | {commit_count} commits | {len(code_files)} code files{skipped_note}")
     if not any([comment_flags, duplicate_flags, leftover_flags, size_flags]):
         print("Clean: no deterministic slop signals in delta.")
