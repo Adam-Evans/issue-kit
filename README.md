@@ -8,6 +8,22 @@ Agent workflow skills, proof of work first. Flow:
 Per-project facts (issues repo, code repos, board, templates, review comms) live in project profiles,
 handled by the `profile` skill. Skill changes come through `/learn` and its admission bar.
 
+## Optional help before /spec
+
+Invoke these yourself. Neither starts implementation.
+
+- `/reframe Stop losing edits` helps identify which problem you mean and gives
+  you words to describe the difference.
+- `/sharpen Keep edits when switching languages` turns the same request into a
+  concrete task with an example, boundaries and a way to verify the result.
+
+Answer one plain-language question at a time with a letter or your own words.
+Say “finish” for the current draft. Confirm the brief and pass it to `/spec`
+when ready. Use either command alone or pass the first brief to the second.
+
+Inspired by Cursor pstack’s [reframe](https://github.com/cursor/plugins/blob/main/pstack/skills/reframe/SKILL.md)
+and [sharpen](https://github.com/cursor/plugins/blob/main/pstack/skills/sharpen/SKILL.md).
+
 ## Install
 
 **Claude Code** (plugin; skills are namespaced, e.g. `/issue-kit:vet`):

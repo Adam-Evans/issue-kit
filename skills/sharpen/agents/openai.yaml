@@ -1,0 +1,6 @@
+interface:
+  display_name: "Sharpen"
+  short_description: "Make a specific task more precise and testable"
+  default_prompt: "Use $sharpen to help me agree on a task brief."
+policy:
+  allow_implicit_invocation: false
