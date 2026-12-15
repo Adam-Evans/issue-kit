@@ -1,6 +1,6 @@
 ---
 name: reframe
-description: "Find the right problem and words for a task. Only when the user explicitly invokes /reframe."
+description: "Find the right problem and words for a task. Use only when explicitly invoked."
 user-invocable: true
 disable-model-invocation: true
 ---
