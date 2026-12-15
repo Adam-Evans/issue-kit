@@ -1,6 +1,5 @@
 interface:
   display_name: "Reframe"
   short_description: "Find the right problem and words for a task"
-  default_prompt: "Use $reframe to help me agree on a task brief."
 policy:
   allow_implicit_invocation: false

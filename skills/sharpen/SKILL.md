@@ -1,6 +1,6 @@
 ---
 name: sharpen
-description: "Make a specific task more precise and testable. Only when the user explicitly invokes /sharpen."
+description: "Make a specific task more precise and testable. Use only when explicitly invoked."
 user-invocable: true
 disable-model-invocation: true
 ---

@@ -10,12 +10,17 @@ handled by the `profile` skill. Skill changes come through `/learn` and its admi
 
 ## Optional help before /spec
 
-Invoke these yourself. Neither starts implementation.
+These skills run only when you select or invoke them. Neither starts implementation.
 
-- `/reframe Stop losing edits` helps identify which problem you mean and gives
+- **Reframe** helps identify which problem you mean and gives
   you words to describe the difference.
-- `/sharpen Keep edits when switching languages` turns the same request into a
+- **Sharpen** turns the same request into a
   concrete task with an example, boundaries and a way to verify the result.
+
+In Codex, use `$issue-kit:reframe Stop losing edits` or
+`$issue-kit:sharpen Keep edits when switching languages`. In Codex Desktop,
+you can also select **Reframe** or **Sharpen** from the `@` menu.
+In Claude Code, use `/issue-kit:reframe` or `/issue-kit:sharpen`.
 
 Answer one plain-language question at a time with a letter or your own words.
 Say “finish” for the current draft. Confirm the brief and pass it to `/spec`
