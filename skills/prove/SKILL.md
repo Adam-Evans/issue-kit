@@ -24,7 +24,9 @@ Decide what would count as success before the work. Record what happened after.
    "Works" is not a claim; "a run with 200 enemies holds ≥60 fps for 60 s" is.
 2. **Test the claim.** For shipped behaviour, follow the real entry point
    and measure the promised outcome. Prefer an end-to-end run, then a replay
-   or harness, then focused tests. Explain any limits on what the evidence proves.
+   or harness, then focused tests. Isolated tests prove only the part. For
+   visual fidelity compare with the approved original side by side. If a
+   reference is missing, mark that claim unproven and continue.
 3. **Load-bearing reasons need receipts too:** "X is our limit", "Y is the best
    method", "Z is secure" each cite a measurement, a source, a test, or carry a
    labelled `[Estimate — confidence, assumes …]` plus what would settle it.
@@ -47,7 +49,9 @@ will be reused.
 1. Read the issue/spec and the code it touches.
 2. Map the **splash zone**: what else could break by accident — callers of the
    touched code, shared state/config, saved data or formats, determinism, perf
-   budgets, visuals/audio, security/trust boundaries. Use impact tooling if available.
+   budgets, visuals/audio, security/trust boundaries. For stateful or delayed
+   actions, include the riskiest interaction if one exists. Specify the starting
+   state, intervening action and expected final state, including persisted data.
 3. Write the Proof Plan (≤ ~15 lines, scannable):
 
 ```markdown

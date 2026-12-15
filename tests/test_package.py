@@ -28,3 +28,13 @@ class PackageTest(unittest.TestCase):
         for path in (".claude-plugin/marketplace.json", ".agents/plugins/marketplace.json"):
             catalog = json.loads((ROOT / path).read_text())
             self.assertIn("issue-kit", [p["name"] for p in catalog["plugins"]])
+
+    def test_explicit_invocation_only(self):
+        for name in ("sharpen", "reframe"):
+            with self.subTest(skill=name):
+                folder = ROOT / "skills" / name
+                header = (folder / "SKILL.md").read_text().split("---", 2)[1].splitlines()
+                self.assertIn("user-invocable: true", header)
+                self.assertIn("disable-model-invocation: true", header)
+                config = (folder / "agents/openai.yaml").read_text()
+                self.assertIn("policy:\n  allow_implicit_invocation: false\n", config)

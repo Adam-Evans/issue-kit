@@ -39,7 +39,8 @@ and flag the gap.
 
 ### 2. Intent vs. Diff
 Read the full diff (`git diff <base>...HEAD`). Note:
-- **Missing** — promised behaviour not present, stubbed, or unwired.
+- **Missing** — trace claimed behaviour from a real entry point. Compare the
+  receipt with the agreed measure or original reference. Flag gaps as unproven.
 - **Extra** — unrequested features, refactors, or abstractions (scope creep).
 - **Drift** — the build chose a different approach than the decision record,
   without a stated reason.
@@ -48,7 +49,8 @@ Read the full diff (`git diff <base>...HEAD`). Note:
 - Line-level bug hunt: use `/code-review` if available, else review it yourself.
 - Splash zone: trace callers, shared state, data formats, config, determinism,
   perf, and visuals the diff reaches. Compare with the plan's splash zone; any
-  new area needs a check in the receipt.
+  new area needs a check in the receipt. When actions can interact, check the
+  riskiest order against the intended final state, including delayed work.
 - Trust boundaries: anything touching input parsing, auth, secrets, file/network
   I/O, or permissions gets an explicit "why this is safe" with evidence.
 

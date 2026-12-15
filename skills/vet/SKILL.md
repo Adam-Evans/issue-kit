@@ -32,7 +32,9 @@ huge. Stop early once a blocker or duplicate is found.
 3. **Check against the code**, not the issue's word for it:
    - **Clear:** one objective, and "done" can be checked.
    - **Makes sense:** premises true today (the bug exists, the thing is missing,
-     not already done, not a duplicate); fits the project's direction and decisions.
+     not already done, not a duplicate). Check the decision's scope and success
+     measure. Trace a real caller before counting behaviour as shipped. Mark
+     missing evidence unknown and continue with what you can verify.
    - **Findable:** the code, assets, docs, designs and access it needs exist and are named.
    - **Blocked:** by another issue, a decision, a person, or missing access.
    - **Size:** one reviewable PR, or split (name the slices in one line each).
@@ -49,7 +51,9 @@ same way. Spend the code digging on the one issue being picked up;
 everything else gets a light read.
 - **Vetting the epic:** judge the whole (goal, are the slices right and in a
   sensible order, gaps or overlaps, questions that cut across). Give each child
-  one table row from its title and body only, no code reads. Its 🔴/🟡 means
+  one row from its title and body. For an implemented series, spot-check each
+  child's criteria against the branch and base before claiming coverage.
+  A 🔴/🟡 means
   "vet this one properly before picking it up".
 - **Vetting a child:** read the parent first. It has a `## Vet` → reuse its notes
   and answered questions. No vet → read only its goal and the sibling titles, to
