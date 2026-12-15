@@ -1,6 +1,6 @@
 {
   "name": "issue-kit",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Agent workflow skills, proof of work first: vet an issue, spec it, decide big calls, build, prove it, review before merge, and learn from misses.",
   "author": { "name": "Adam Evans", "url": "https://github.com/Adam-Evans" },
   "homepage": "https://github.com/Adam-Evans/issue-kit",
