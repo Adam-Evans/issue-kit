@@ -11,11 +11,13 @@ user-invocable: true
 # Spec — Agree on the outcome
 
 Read the relevant code, docs, config, recent history and any `## Vet` first.
-Resolve questions from the repo first. Reuse settled answers. Summarize only constraints that affect the design.
+Resolve questions from the repo first. Carry forward the confirmed outcome, exclusions and proof from any earlier
+brief. Reopen a settled choice only if new evidence changes it. Summarize only constraints that affect the design.
 
 ## Resolve material questions
-If the brief is clear, draft it directly. Otherwise ask 1–3 related questions
-at a time. Lead with the decision, recommend a default and explain its trade-off.
+If the brief is clear, draft it directly. Otherwise ask one material question at a time
+in plain language. Offer A/B/C when useful, recommend one, explain the practical
+trade-offs and welcome a different answer.
 Recap earlier choices only when they affect the answer. Stop when the user
 accepts the defaults or the remaining details can safely wait for implementation.
 
