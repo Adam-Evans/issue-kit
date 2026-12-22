@@ -27,9 +27,11 @@ From the repo, run `python3 <skill-dir>/scripts/delta_scan.py`. Resolve
 The scanner compares the working tree with `refs/deslop/last` (override with
 `--since <ref>`) and includes untracked source files up to 512 KB.
 Pass `--uncapped` for a full report including all duplicate locations. File
-size limits still apply and skips go to stderr. Default exclusions include
-generated headers on the first line. Use `--include-vendor` to inspect those
-and vendor files too.
+size limits still apply and skips go to stderr. Gitignored files are never
+scanned (unless already tracked). Generated files are skipped when marked
+`linguist-generated` in `.gitattributes`, or when the comments above the first
+line of code carry a generator mark. `--include-vendor` turns that off and
+includes vendor files too.
 It flags suspicious comments, duplicate blocks, debug leftovers and large files.
 
 If the repo has a fast local linter or analyzer, run it **only** on the changed
